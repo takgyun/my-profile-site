@@ -1,0 +1,6 @@
+{
+    "plansDirectory": ".claude/plans/",
+    "env": {
+        "MAX_THINKING_TOKENS": "1000"
+    }
+}

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walter KIM - Backend Developer & PM</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon: Laughing Man Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><defs><style>.lm-circle { fill: %2300C864; } .lm-outline { stroke: %23000000; stroke-width: 3; fill: none; } .lm-eye { fill: white; } .lm-pupil { fill: black; } .lm-smile { stroke: %23000000; stroke-width: 3; fill: none; stroke-linecap: round; }</style></defs><circle cx='128' cy='128' r='110' class='lm-circle'/><circle cx='128' cy='128' r='110' class='lm-outline'/><circle cx='93' cy='103' r='15' class='lm-eye'/><circle cx='163' cy='103' r='15' class='lm-eye'/><circle cx='93' cy='103' r='8' class='lm-pupil'/><circle cx='163' cy='103' r='8' class='lm-pupil'/><path d='M 75 140 Q 128 175 181 140' class='lm-smile'/></svg>">
+
+    <style>
+        :root {
+            --primary-dark: #0d1b2a;
+            --primary-light: #1a2f4a;
+            --accent: #4fc3f7;
+            --text-light: #e0e0e0;
+            --text-muted: #9e9e9e;
+        }
+
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(13, 27, 42, 0.7) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(79, 195, 247, 0.1);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(13, 27, 42, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent) !important;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            transition: color 0.3s ease;
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(79, 195, 247, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(79, 195, 247, 0.03) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-shadow: 0 4px 20px rgba(79, 195, 247, 0.2);
+        }
+
+        .hero .role {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .hero .intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #29b6d9;
+            border-color: #29b6d9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 195, 247, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        /* About Section */
+        .about-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--primary-dark);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 12px;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background-color: rgba(79, 195, 247, 0.2);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-content h4 {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--primary-light);
+            border: 1px solid rgba(79, 195, 247, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(79, 195, 247, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .skill-card h4 {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .badge {
+            background-color: rgba(79, 195, 247, 0.2);
+            color: var(--accent);
+            border: 1px solid rgba(79, 195, 247, 0.4);
+            font-size: 0.85rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--primary-light);
+            border: 1px solid rgba(79, 195, 247, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(79, 195, 247, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(79, 195, 247, 0.05) 100%);
+            padding: 2rem;
+            border-bottom: 1px solid rgba(79, 195, 247, 0.1);
+        }
+
+        .project-header h5 {
+            color: var(--accent);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background-color: rgba(79, 195, 247, 0.15);
+            color: var(--accent);
+            font-size: 0.8rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 16px;
+        }
+
+        .project-card .btn-sm {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .project-card .btn-sm:hover {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .email-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+            color: #29b6d9;
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(79, 195, 247, 0.2);
+            color: var(--text-light);
+        }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.2rem rgba(79, 195, 247, 0.25);
+            color: var(--text-light);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(79, 195, 247, 0.1);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .role {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .timeline-item {
+                padding-left: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark" :class="{ scrolled: isScrolled }">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#hero">Walter KIM</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#about">소개</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#skills">스킬</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#portfolio">포트폴리오</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">연락</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Walter KIM</h1>
+                <p class="role">Project PM / Backend Developer</p>
+                <p class="intro">1995년부터 30년간의 개발 경력을 바탕으로<br>안정적이고 확장 가능한 시스템을 설계하고 구현합니다.</p>
+                <a href="#portfolio" class="btn btn-primary">포트폴리오 보기</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5">
+            <div class="container about-container">
+                <h2>소개</h2>
+                <p class="about-text">
+                    저는 1995년부터 소프트웨어 개발의 다양한 분야에서 경험을 쌓아온 백엔드 개발자이자 프로젝트 PM입니다.
+                    초기의 RPG와 VB 시대부터 시작하여 Java/JSP, Spring/Spring Boot에 이르기까지 기술의 진화와 함께 성장해왔습니다.
+                    현재는 비즈니스 분석, 시스템 설계, 그리고 견고한 백엔드 구현을 통해 조직의 성공을 이끌어내는 데 집중하고 있습니다.
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1995-2000: RPG & VB 시대</h4>
+                            <p>초기 프로그래밍 경험 및 기초 개발 역량 구축</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>2000-2010: Java/JSP 전환</h4>
+                            <p>웹 기반 애플리케이션 개발 및 서버사이드 기술 습득</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>2010-현재: Spring Boot & Modern Architecture</h4>
+                            <p>확장 가능한 마이크로서비스 및 REST API 개발, PM으로서의 역할 확대</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-5">
+            <div class="container">
+                <h2>스킬</h2>
+                <div class="skills-grid">
+                    <div class="skill-card" v-for="skill in skills" :key="skill.id">
+                        <h4>{{ skill.category }}</h4>
+                        <div class="skill-badges">
+                            <span class="badge" v-for="tech in skill.technologies" :key="tech">
+                                {{ tech }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-5">
+            <div class="container">
+                <h2>포트폴리오</h2>
+                <div class="portfolio-grid">
+                    <div class="project-card" v-for="project in projects" :key="project.id">
+                        <div class="project-header">
+                            <h5>{{ project.title }}</h5>
+                        </div>
+                        <div class="project-body">
+                            <p>{{ project.description }}</p>
+                            <div class="project-tags">
+                                <span class="tag" v-for="tech in project.technologies" :key="tech">
+                                    {{ tech }}
+                                </span>
+                            </div>
+                            <button class="btn btn-sm">자세히 보기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-5">
+            <div class="container">
+                <h2>연락하기</h2>
+                <div class="contact-section">
+                    <h3>이메일</h3>
+                    <p>
+                        <a href="mailto:wondeok.kim@gmail.com" class="email-link">
+                            wondeok.kim@gmail.com
+                        </a>
+                    </p>
+
+                    <h3 class="mt-4">문의 양식</h3>
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="이름" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="이메일" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="메시지" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">보내기</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Walter KIM. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    isScrolled: false,
+                    skills: [
+                        {
+                            id: 1,
+                            category: 'Backend',
+                            technologies: ['POJO Java', 'Spring', 'Spring Boot', 'REST API']
+                        },
+                        {
+                            id: 2,
+                            category: 'Frontend',
+                            technologies: ['Vue.js', 'Quasar', 'JavaScript', 'HTML/CSS']
+                        },
+                        {
+                            id: 3,
+                            category: 'Database',
+                            technologies: ['MySQL', 'PostgreSQL', 'JPA/Hibernate', 'SQL']
+                        },
+                        {
+                            id: 4,
+                            category: 'DevOps',
+                            technologies: ['Git', 'GitLab', 'CI/CD', 'Docker']
+                        }
+                    ],
+                    projects: [
+                        {
+                            id: 1,
+                            title: 'E-commerce Platform',
+                            description: '대규모 온라인 쇼핑몰 시스템 설계 및 구현. 다양한 결제 방식과 재고 관리 시스템을 포함한 엔터프라이즈급 솔루션.',
+                            technologies: ['Spring Boot', 'MySQL', 'Vue.js', 'REST API']
+                        },
+                        {
+                            id: 2,
+                            title: 'Order Management System',
+                            description: '주문 및 배송 관리를 위한 통합 시스템. 실시간 주문 추적과 효율적인 배송 프로세스를 구현했습니다.',
+                            technologies: ['Spring Boot', 'PostgreSQL', 'Quasar', 'CI/CD']
+                        },
+                        {
+                            id: 3,
+                            title: 'Analytics Dashboard',
+                            description: '실시간 데이터 분석 대시보드. 다양한 차트와 통계를 통해 비즈니스 인사이트를 제공합니다.',
+                            technologies: ['Spring Boot', 'Vue.js', 'MySQL', 'WebSocket']
+                        },
+                        {
+                            id: 4,
+                            title: 'API Gateway & Microservices',
+                            description: '마이크로서비스 아키텍처 기반의 API 게이트웨이 구현. 서비스 간 통신과 부하 분산을 효율적으로 관리합니다.',
+                            technologies: ['Spring Boot', 'Spring Cloud', 'Docker', 'Kubernetes']
+                        }
+                    ]
+                };
+            },
+            mounted() {
+                window.addEventListener('scroll', this.handleScroll);
+            },
+            beforeUnmount() {
+                window.removeEventListener('scroll', this.handleScroll);
+            },
+            methods: {
+                handleScroll() {
+                    this.isScrolled = window.scrollY > 50;
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
